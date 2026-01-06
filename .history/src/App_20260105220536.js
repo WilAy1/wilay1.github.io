@@ -1,0 +1,169 @@
+/* eslint-disable no-unused-vars */
+import logo from './logo.svg';
+import './App.css';
+import Home from './home';
+import Experience from './experience';
+import Portfolio from './portfolio';
+import Contact from './contact';
+import About from './about';
+import { AiOutlineUser, AiOutlineHome, AiOutlineTwitter, AiOutlineLinkedin, AiOutlineGithub, AiOutlineWhatsApp} from "react-icons/ai";
+import {BsBriefcase} from "react-icons/bs";
+import {MdComputer} from "react-icons/md";
+import {IoMdContacts} from "react-icons/io";
+import Sidebar from './components/sidebar';
+import { Docker, Ethers, Express, NextJs, NodeJs, ReactIcon, Redis, Solana, Sql } from './components/icons';
+import {   Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue, } from './components/select';
+import { useMemo, useState, useTransition } from 'react';
+import { DiPostgresql } from 'react-icons/di';
+import { SiDocker, SiExpress, SiMysql, SiReact } from 'react-icons/si';
+
+
+
+const projects = [];
+const allTechnologies = [];
+
+function App() {
+  const [filter, setFilter] = useState("All");
+  const [isPending, startTransition] = useTransition();
+
+
+  const filteredProjects = useMemo(() => {
+    if (filter === "All") {
+      return projects;
+    }
+    return projects.filter((project) => project.technologies.includes(filter));
+  }, [filter]);
+
+  // window.onkeyup = (e)=>{
+  //   switch (e.code) {
+  //     case "ArrowDown":
+  //       if(i < pages.length){
+  //         i++;
+  //       }
+  //       try {
+  //         window.scrollTo(0, document.getElementById(pages[i]).offsetTop);
+  //         window.location.hash = "#"+pages[i];
+  //       }
+  //       catch (e){
+  //         //console.log(e)
+  //       }
+  //       break;
+  //     case "ArrowUp":
+  //       if(i < pages.length){
+  //         i--;
+  //       }
+  //       try {
+  //         window.scrollTo(0, document.getElementById(pages[i]).offsetTop);
+  //         window.location.hash = "#"+pages[i];
+  //       }
+  //       catch (e){
+  //         //console.log(e)
+  //       }
+  //       break;
+  //     default:
+  //       break;
+  //   }
+  // }
+  return (
+    <div className='App dark'>
+    <div className="flex min-h-screen w-full h-full bg-[#030711]">
+      <Sidebar />
+      <div className="flex flex-1 flex-col md:ml-20 md:pb-20 text-white w-full items-center h-full">
+        <div className='flex flex-col h-[100vh] w-full min-h-full items-center justify-center text-center' id="top">
+          <div className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl">Backend Developer</div>
+          <div className='mt-4 max-w-[700px] text-lg text-muted-foreground md:text-xl'>Crafting robust, scalable, and efficient backend systems that power modern applications.</div>
+          <div className="mt-8 flex gap-4">
+            <div className='inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium bg-primary text-primary-foreground hover:bg-primary/90 h-11 rounded-md px-8'>View My Work <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" className="lucide lucide-arrow-down ml-2 h-4 w-4"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg></div>
+            <div className='capitalize inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium bg-secondary text-secondary-foreground hover:bg-secondary/80 h-11 rounded-md px-8'>Get in touch</div>
+          </div>
+        </div>
+
+        {/* Skills */}
+        <div className="mx-auto md:py-[80px]">
+          <div className="text-center"><h2 className="text-3xl font-bold tracking-tighter sm:text-4xl text-primary">My Backend Expertise</h2><p className="mx-auto mt-4 max-w-[700px] text-muted-foreground md:text-xl">I specialize in a variety of backend technologies, enabling me to build high-performance systems for any application.</p></div>
+          <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
+          {skills.map((skill) => (
+            <div key={skill.name} className="rounded-lg border bg-card text-card-foreground shadow-sm flex flex-col items-center justify-center p-6 text-center transition-all duration-300 hover:bg-card/80 hover:scale-105 hover:shadow-primary/20 hover:shadow-lg">
+              <div className="p-0">
+                <skill.icon className="mx-auto h-12 w-12 text-primary transition-transform duration-300 group-hover:scale-110" />
+              </div>
+              <div className="p-0 pt-4">
+                <div className="text-base font-medium">{skill.name}</div>
+              </div>
+            </div>
+        ))}
+      </div>
+        </div>
+
+
+        {/* Featured Projects */}
+        <div className="container mx-auto md:py-[80px]">
+          <div className="text-center"><div className="text-3xl font-bold tracking-tighter sm:text-4xl text-primary">Featured Projects</div><div className="mx-auto mt-4 max-w-[700px] text-muted-foreground md:text-xl">A selection of projects that showcase my skills in backend development and system architecture.</div></div>
+          <div className="my-8 flex flex-col items-center justify-center gap-4 md:flex-row">
+        <div className="flex items-center gap-2">
+          <span className="text-sm font-medium">Filter by tech:</span>
+          <Select
+            value={filter}
+            onValueChange={(value) => startTransition(() => setFilter(value))}
+          >
+            <SelectTrigger className="w-[180px]">
+              <SelectValue placeholder="Select Technology" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="All">All</SelectItem>
+              {allTechnologies.map((tech) => (
+                <SelectItem key={tech} value={tech}>
+                  {tech}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+        </div>
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {filteredProjects.map((project, index) => (
+          <div className='group block' key={index} >
+            <div className='rounded-lg border bg-card text-card-foreground shadow-sm h-full overflow-hidden transition-all duration-300 group-hover:border-primary group-hover:shadow-xl group-hover:shadow-primary/20'>
+            <div class="flex flex-col space-y-1.5 p-6"><div class="font-semibold tracking-tight text-xl transition-colors group-hover:text-primary">{project.title}</div><div class="text-sm text-muted-foreground">{project.description}</div></div>
+            </div>
+            <div class="p-6 pt-0"><div class="overflow-hidden rounded-lg"><img alt="" src={project.image} /></div></div>
+            <div className="flex items-center p-6 pt-0">
+              <div className="flex flex-wrap gap-2">
+              {project.tags.map((tag, key)=>{
+                return <div className="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80" key={key}>
+                  {tag}
+                  </div>
+              })}
+              </div>
+            </div>
+          </div>
+        ))}
+        </div>
+        </div>
+
+
+      </div>
+    </div>
+    </div>
+  );
+}
+
+const skills = [
+  { name: 'Node.js', icon: NodeJs },
+  { name: 'Express.js', icon: SiExpress },
+  { name: 'React', icon: SiReact },
+  { name: 'Docker', icon: SiDocker },
+  { name: 'PostgreSQL', icon: SiMysql },
+  { name: 'Redis', icon: Redis },
+  { name: 'Solana', icon: Solana },
+  { name: 'Ethers.js', icon: Ethers },
+  { name: 'PostgreSQL', icon: DiPostgresql }
+
+];
+
+
+export default App;
