@@ -1,0 +1,56 @@
+import {
+  Briefcase,
+  Home,
+  User,
+  Mail,
+  FileText,
+  Link,
+} from 'lucide-react';
+import { SiGithub, SiX } from 'react-icons/si';
+
+
+const navItems = [
+  { to: '#', icon: Home, label: 'Home' },
+  { to: '#projects', icon: Briefcase, label: 'Projects' },
+  { to: '#about', icon: User, label: 'About' },
+  { to: '#contact', icon: Mail, label: 'Contact' },
+];
+
+const socialLinks = [
+  { to: 'https://github.com/wilay1', icon: SiGithub, label: 'GitHub' },
+  { to: 'https://x.com/akintadeayomik3', icon: SiX, label: 'X' },
+];
+
+
+export default function Sidebar() {
+    return (
+    
+        <aside className="fixed left-0 top-0 hidden h-full md:flex md:flex-col md:border-r bg-card w-20 z-10">
+
+        <nav className="flex flex-col items-center gap-4 px-2 py-4 flex-grow">
+
+            {navItems.map(item => (
+             <div className='inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 hover:bg-accent hover:text-accent-foreground h-10 w-10' key={item.label} >
+                  <Link to={item.to}> <item.icon className="h-6 w-6 text-white" /></Link>
+            </div>
+              
+            ))}
+        </nav>
+        <div className="mt-auto flex flex-col items-center gap-4 p-4">
+            <div className='inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 hover:bg-accent hover:text-accent-foreground h-10 w-10'>
+                        <a to="/resume.pdf" target="_blank" rel="noopener noreferrer">
+                        <FileText className="h-6 w-6 text-white" />
+                </a>
+            </div>
+              {socialLinks.map(link => (
+                <div key={link.label} className='inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 hover:bg-accent hover:text-accent-foreground h-10 w-10'>
+                    <Link to={link.to} target="_blank" rel="noopener noreferrer">
+                          <link.icon className="h-6 w-6 text-white" />
+                    </Link>
+                </div>
+              ))}
+          </div>
+      </aside>
+    
+    );
+}

@@ -1,0 +1,380 @@
+{
+  "info": {
+    "name": "Crypto Payment Gateway API",
+    "_postman_id": "00000000-0000-0000-0000-000000000000",
+    "description": "Postman collection for the Crypto Payment Gateway backend. Organized by feature groups. Use {{baseUrl}} as the base URL.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Transactions",
+      "item": [
+        {
+          "name": "Get All Transactions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/p/transaction/all",
+            "description": "Fetches all transactions."
+          },
+          "response": []
+        },
+        {
+          "name": "Fetch Transaction",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/p/transaction/fetch",
+            "description": "Fetch a specific transaction by ID."
+          },
+          "response": []
+        },
+        {
+          "name": "Create Transaction",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/p/transaction/create",
+            "description": "Creates a new transaction. Include customerId, amount, currency in the body."
+          },
+          "response": []
+        },
+        {
+          "name": "Cancel Transaction",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/p/transaction/cancel",
+            "description": "Cancels a transaction using transactionId."
+          },
+          "response": []
+        },
+        {
+          "name": "Generate Address",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/p/transaction/generate-address",
+            "description": "Generates a new wallet address for receiving payments."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Customers",
+      "item": [
+        {
+          "name": "Create Customer",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/p/customer/create",
+            "description": "Creates a new customer account."
+          },
+          "response": []
+        },
+        {
+          "name": "Update Customer",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": "{{baseUrl}}/api/p/customer/update/:id",
+            "description": "Updates an existing customer by ID."
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Customers",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/p/customer/all",
+            "description": "Fetches all customers."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Customer by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/p/customer/:id",
+            "description": "Fetches a customer by ID."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Customer Transactions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/p/customer/:id/transactions",
+            "description": "Fetches all transactions for a given customer."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Refunds",
+      "item": [
+        {
+          "name": "Fetch Refund",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/p/refunds/fetch/:id",
+            "description": "Fetches a specific refund by ID."
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Refunds",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/p/refunds/all",
+            "description": "Fetches all refunds."
+          },
+          "response": []
+        },
+        {
+          "name": "Create Refund",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/p/refundscreate",
+            "description": "Creates a new refund request."
+          },
+          "response": []
+        },
+        {
+          "name": "Update Refund",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": "{{baseUrl}}/api/p/refunds/update/:id",
+            "description": "Updates a refund by ID."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Settlements",
+      "item": [
+        {
+          "name": "Add Settlement",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/p/settlements/add",
+            "description": "Adds a settlement entry."
+          },
+          "response": []
+        },
+        {
+          "name": "Fetch Settlements",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/p/settlements/fetch",
+            "description": "Fetch all settlements."
+          },
+          "response": []
+        },
+        {
+          "name": "Update Settlement",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": "{{baseUrl}}/api/p/settlements/update/:id",
+            "description": "Updates a settlement by ID."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Coins & Rates",
+      "item": [
+        {
+          "name": "Get All Coins",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/coins",
+            "description": "Fetches all available coins."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Coin by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/coins/:id",
+            "description": "Fetches a specific coin by ID."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Exchange Rate",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/rate/:from/:to",
+            "description": "Fetches conversion rate from one currency to another."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Auth & Users",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/register",
+            "description": "Registers a new user."
+          },
+          "response": []
+        },
+        {
+          "name": "Verify User",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/verify-user",
+            "description": "Verifies a user account."
+          },
+          "response": []
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/login",
+            "description": "Logs in a user and returns auth token."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Tokens & Webhooks",
+      "item": [
+        {
+          "name": "Generate Private Token",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/settings/tokens/generate-token/private",
+            "description": "Generates a private API token."
+          },
+          "response": []
+        },
+        {
+          "name": "Generate Public Token",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/settings/tokens/generate-token/public",
+            "description": "Generates a public API token."
+          },
+          "response": []
+        },
+        {
+          "name": "Fetch Tokens",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/settings/tokens/fetch",
+            "description": "Fetch all generated tokens."
+          },
+          "response": []
+        },
+        {
+          "name": "Revoke Token",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/settings/tokens/revoke",
+            "description": "Revokes a token by ID."
+          },
+          "response": []
+        },
+        {
+          "name": "Create Webhook",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/settings/webhook/create",
+            "description": "Creates a new webhook."
+          },
+          "response": []
+        },
+        {
+          "name": "Update Webhook",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": "{{baseUrl}}/settings/webhook/update/:id",
+            "description": "Updates a webhook by ID."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Webhook",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/settings/webhook/delete/:id",
+            "description": "Deletes a webhook by ID."
+          },
+          "response": []
+        },
+        {
+          "name": "Fetch Webhooks",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/settings/webhook/fetch",
+            "description": "Fetch all webhooks."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Overview",
+      "item": [
+        {
+          "name": "Overview Endpoint",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/overview",
+            "description": "Fetches overall stats and metrics."
+          },
+          "response": []
+        },
+        {
+          "name": "Handshake",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/handshake",
+            "description": "Performs handshake to check API availability."
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

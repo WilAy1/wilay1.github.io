@@ -1,0 +1,100 @@
+/* eslint-disable no-unused-vars */
+import logo from './logo.svg';
+import './App.css';
+import Home from './home';
+import Experience from './experience';
+import Portfolio from './portfolio';
+import Contact from './contact';
+import About from './about';
+import { AiOutlineUser, AiOutlineHome, AiOutlineTwitter, AiOutlineLinkedin, AiOutlineGithub, AiOutlineWhatsApp} from "react-icons/ai";
+import {BsBriefcase} from "react-icons/bs";
+import {MdComputer} from "react-icons/md";
+import {IoMdContacts} from "react-icons/io";
+import Sidebar from './components/sidebar';
+import { Docker, Ethers, Express, NextJs, NodeJs, ReactIcon, Redis, Solana, Sql } from './components/icons';
+function App() {
+const pages = ["home", "about", "exp", "port", "contact"];
+var i = 0;
+  // window.onkeyup = (e)=>{
+  //   switch (e.code) {
+  //     case "ArrowDown":
+  //       if(i < pages.length){
+  //         i++;
+  //       }
+  //       try {
+  //         window.scrollTo(0, document.getElementById(pages[i]).offsetTop);
+  //         window.location.hash = "#"+pages[i];
+  //       }
+  //       catch (e){
+  //         //console.log(e)
+  //       }
+  //       break;
+  //     case "ArrowUp":
+  //       if(i < pages.length){
+  //         i--;
+  //       }
+  //       try {
+  //         window.scrollTo(0, document.getElementById(pages[i]).offsetTop);
+  //         window.location.hash = "#"+pages[i];
+  //       }
+  //       catch (e){
+  //         //console.log(e)
+  //       }
+  //       break;
+  //     default:
+  //       break;
+  //   }
+  // }
+  return (
+    <div className='App dark'>
+    <div className="flex min-h-screen w-full h-full bg-[#030711]">
+      <Sidebar />
+      <div className="flex flex-1 flex-col md:ml-20 md:pb-20 text-white w-full items-center h-full">
+        <div className='flex flex-col h-[100vh] w-full min-h-full items-center justify-center text-center' id="top">
+          <div className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl">Backend Developer</div>
+          <div className='mt-4 max-w-[700px] text-lg text-muted-foreground md:text-xl'>Crafting robust, scalable, and efficient backend systems that power modern applications.</div>
+          <div className="mt-8 flex gap-4">
+            <div className='inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium bg-primary text-primary-foreground hover:bg-primary/90 h-11 rounded-md px-8'>View My Work <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" className="lucide lucide-arrow-down ml-2 h-4 w-4"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg></div>
+            <div className='capitalize inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium bg-secondary text-secondary-foreground hover:bg-secondary/80 h-11 rounded-md px-8'>Get in touch</div>
+          </div>
+        </div>
+
+        {/* Skills */}
+        <div className="mx-auto">
+          <div className="text-center"><h2 className="text-3xl font-bold tracking-tighter sm:text-4xl text-primary">My Backend Expertise</h2><p className="mx-auto mt-4 max-w-[700px] text-muted-foreground md:text-xl">I specialize in a variety of backend technologies, enabling me to build high-performance systems for any application.</p></div>
+          <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
+          {skills.map((skill) => (
+            <div key={skill.name} className="rounded-lg border bg-card text-card-foreground shadow-sm flex flex-col items-center justify-center p-6 text-center transition-all duration-300 hover:bg-card/80 hover:scale-105 hover:shadow-primary/20 hover:shadow-lg">
+              <div className="p-0">
+                <skill.icon className="mx-auto h-12 w-12 text-primary transition-transform duration-300 group-hover:scale-110" />
+              </div>
+              <div className="p-0 pt-4">
+                <div className="text-base font-medium">{skill.name}</div>
+              </div>
+            </div>
+        ))}
+      </div>
+        </div>
+
+
+      </div>
+    </div>
+    </div>
+  );
+}
+
+const skills = [
+  { name: 'Node.js', icon: NodeJs },
+  { name: 'Express.js', icon: Express },
+  { name: 'React', icon: ReactIcon },
+  { name: 'Next.js', icon: NextJs },
+  { name: 'Docker', icon: Docker },
+  { name: 'PostgreSQL', icon: Sql },
+  { name: 'Redis', icon: Redis },
+  { name: 'Solana', icon: Solana },
+  { name: 'Ethers.js', icon: Ethers },
+
+];
+
+
+export default App;

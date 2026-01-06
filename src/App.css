@@ -48,7 +48,6 @@
 }
 
 .App {
-  text-align: center;
   font-family: Poppins,sans-serif;
 }
 .section {
@@ -145,16 +144,7 @@
   border-top-right-radius: 100%;
   background: #bebebe35;
 }
-.home_img {
-  background-image: url("images/wilay.jpeg");
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 100%;
-  animation: opacity 2s;
-  backface-visibility: hidden;
-  perspective: 1000;
-}
+
 .home_footer {
   position: absolute;
   bottom: 1%;

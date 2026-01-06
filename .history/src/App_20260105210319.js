@@ -1,0 +1,61 @@
+/* eslint-disable no-unused-vars */
+import logo from './logo.svg';
+import './App.css';
+import Home from './home';
+import Experience from './experience';
+import Portfolio from './portfolio';
+import Contact from './contact';
+import About from './about';
+import { AiOutlineUser, AiOutlineHome, AiOutlineTwitter, AiOutlineLinkedin, AiOutlineGithub, AiOutlineWhatsApp} from "react-icons/ai";
+import {BsBriefcase} from "react-icons/bs";
+import {MdComputer} from "react-icons/md";
+import {IoMdContacts} from "react-icons/io";
+import Sidebar from './components/sidebar';
+function App() {
+const pages = ["home", "about", "exp", "port", "contact"];
+var i = 0;
+  // window.onkeyup = (e)=>{
+  //   switch (e.code) {
+  //     case "ArrowDown":
+  //       if(i < pages.length){
+  //         i++;
+  //       }
+  //       try {
+  //         window.scrollTo(0, document.getElementById(pages[i]).offsetTop);
+  //         window.location.hash = "#"+pages[i];
+  //       }
+  //       catch (e){
+  //         //console.log(e)
+  //       }
+  //       break;
+  //     case "ArrowUp":
+  //       if(i < pages.length){
+  //         i--;
+  //       }
+  //       try {
+  //         window.scrollTo(0, document.getElementById(pages[i]).offsetTop);
+  //         window.location.hash = "#"+pages[i];
+  //       }
+  //       catch (e){
+  //         //console.log(e)
+  //       }
+  //       break;
+  //     default:
+  //       break;
+  //   }
+  // }
+  return (
+    <div className='App'>
+    <div className="flex min-h-screen w-full bg-[#030711]">
+      <Sidebar />
+      <div className="flex flex-1 flex-col md:ml-20 text-white w-full items-center">
+        <div className='flex flex-col h-full w-full min-h-full' id="top">
+          a
+        </div>
+      </div>
+    </div>
+    </div>
+  );
+}
+
+export default App;
